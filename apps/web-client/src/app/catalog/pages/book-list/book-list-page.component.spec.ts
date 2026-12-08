@@ -88,9 +88,11 @@ describe('BookListPageComponent', () => {
       types: signal(mockTypes),
       categories: signal(mockCategories),
       levels: signal(mockLevels),
+      languages: signal([]),
       typesLoading: signal(false),
       categoriesLoading: signal(false),
       levelsLoading: signal(false),
+      languagesLoading: signal(false),
       isEmpty: signal(false),
       hasFilters: signal(false),
       searchBooks: vi.fn(),
@@ -99,6 +101,7 @@ describe('BookListPageComponent', () => {
       loadTypes: vi.fn(),
       loadCategories: vi.fn(),
       loadLevels: vi.fn(),
+      loadLanguages: vi.fn(),
       reset: vi.fn(),
     };
 
@@ -372,8 +375,8 @@ describe('BookListPageComponent', () => {
     });
   });
 
-  describe('onFiltersChange closes mobile drawer', () => {
-    it('should close mobile drawer after applying filters when in mobile mode', () => {
+  describe('onFiltersChange does NOT close mobile drawer', () => {
+    it('should keep mobile drawer open after applying filters when in mobile mode', () => {
       // Open the drawer first
       component.isMobileDrawerOpen.set(true);
 
@@ -392,7 +395,8 @@ describe('BookListPageComponent', () => {
 
       component.onFiltersChange(filters);
 
-      expect(component.isMobileDrawerOpen()).toBe(false);
+      // Drawer should stay open to allow continued filter editing
+      expect(component.isMobileDrawerOpen()).toBe(true);
     });
 
     it('should NOT close mobile drawer after applying filters when in desktop mode', () => {
@@ -464,9 +468,11 @@ describe('BookListPageComponent – Mobile layout', () => {
       types: signal([]),
       categories: signal([]),
       levels: signal([]),
+      languages: signal([]),
       typesLoading: signal(false),
       categoriesLoading: signal(false),
       levelsLoading: signal(false),
+      languagesLoading: signal(false),
       isEmpty: signal(false),
       hasFilters: signal(false),
       searchBooks: vi.fn(),
@@ -475,6 +481,7 @@ describe('BookListPageComponent – Mobile layout', () => {
       loadTypes: vi.fn(),
       loadCategories: vi.fn(),
       loadLevels: vi.fn(),
+      loadLanguages: vi.fn(),
       reset: vi.fn(),
     };
 
@@ -555,7 +562,7 @@ describe('BookListPageComponent – Mobile layout', () => {
     expect(backdrop).toBeFalsy();
   });
 
-  it('should close drawer when onFiltersChange is called in mobile', () => {
+  it('should keep drawer open when onFiltersChange is called in mobile', () => {
     component.isMobileDrawerOpen.set(true);
 
     component.onFiltersChange({
@@ -568,7 +575,8 @@ describe('BookListPageComponent – Mobile layout', () => {
       text: '',
     });
 
-    expect(component.isMobileDrawerOpen()).toBe(false);
+    // Drawer stays open to allow continued filter editing
+    expect(component.isMobileDrawerOpen()).toBe(true);
   });
 
   it('should open/close drawer via toggleMobileDrawer', () => {

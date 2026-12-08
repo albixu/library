@@ -56,6 +56,13 @@ export interface BookLevel {
 }
 
 /**
+ * Book language entity
+ */
+export interface BookLanguage {
+  code: string;
+}
+
+/**
  * Category with extended info (includes typeId and description)
  */
 export interface CategoryListItem {
@@ -142,6 +149,7 @@ export interface SearchFilters {
   type?: string;
   categories?: string[];
   levels?: string[];
+  languages?: string[];
   text?: string;
   /** Filter by user favorites — only effective when authenticated */
   favorites?: boolean;
@@ -175,3 +183,4 @@ export type BookSearchResponse = ApiResponse<BookSearchData>;
 export type BookTypeListResponse = ApiResponse<BookType[]>;
 export type CategoryListResponse = ApiResponse<CategoryListItem[]>;
 export type BookLevelListResponse = ApiResponse<BookLevel[]>;
+export type BookLanguageListResponse = ApiResponse<BookLanguage[]>;

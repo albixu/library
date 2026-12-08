@@ -92,5 +92,4 @@ ENTRYPOINT ["entrypoint.sh"]
 
 # Default command: start Angular dev server
 # --host 0.0.0.0: Allow connections from outside container
-# --poll 2000: Use polling for file changes (required for Docker volumes on Windows)
-CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]
+CMD ["ng", "serve", "--host", "0.0.0.0"]

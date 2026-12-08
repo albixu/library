@@ -12,6 +12,7 @@ import {
   BookType,
   CategoryListItem,
   BookLevel,
+  BookLanguage,
   SearchFilters,
   SelectOption,
 } from '../../../core/models/index.js';
@@ -73,9 +74,11 @@ import { LayoutService } from '../../../layout/layout.service.js';
           [types]="typeOptions()"
           [categories]="categoryOptions()"
           [levels]="levelOptions()"
+          [languages]="languageOptions()"
           [typesLoading]="store.typesLoading()"
           [categoriesLoading]="store.categoriesLoading()"
           [levelsLoading]="store.levelsLoading()"
+          [languagesLoading]="store.languagesLoading()"
           [isAuthenticated]="isAuthenticated()"
           (filtersChange)="onFiltersChange($event)"
           (typeChange)="onTypeChange($event)"
@@ -485,9 +488,14 @@ export class BookListPageComponent implements OnInit {
     this.store.levels().map((l: BookLevel) => ({ id: l.id, name: l.name }))
   );
 
+  readonly languageOptions = computed((): SelectOption[] =>
+    this.store.languages().map((l: BookLanguage) => ({ id: l.code, name: l.code }))
+  );
+
   ngOnInit(): void {
     // Load initial data
     this.store.loadTypes();
+    this.store.loadLanguages();
     this.store.searchBooks();
   }
 
@@ -498,11 +506,6 @@ export class BookListPageComponent implements OnInit {
   onFiltersChange(filters: SearchFilters): void {
     this.store.setFilters(filters);
     this.store.searchBooks();
-
-    // Close mobile drawer after applying filters
-    if (this.isMobile()) {
-      this.isMobileDrawerOpen.set(false);
-    }
   }
 
   onTypeChange(type: string): void {

@@ -558,6 +558,14 @@ export class PostgresBookRepository implements BookRepository {
         }
         break;
 
+      case 'language':
+        if (operator === 'IN' && Array.isArray(value)) {
+          const lowerValues = (value as string[]).map(v => v.toLowerCase());
+          // Direct filter: book's language code is in the list (case-insensitive)
+          return sql`LOWER(${books.language}) IN (${sql.join(lowerValues.map(v => sql`${v}`), sql`, `)})`;
+        }
+        break;
+
       case 'embedding':
         // SIMILAR_TO operator is handled separately in buildWhereConditions
         break;
@@ -1073,6 +1081,22 @@ export class PostgresBookRepository implements BookRepository {
     return rows
       .filter((row): row is { id: string; embedding: number[] } => row.embedding !== null)
       .map(row => ({ id: row.id, embedding: row.embedding }));
+  }
+
+  /**
+   * Retrieves distinct language codes from books.
+   *
+   * Returns only non-null language values, sorted alphabetically.
+   * Used to populate the language filter dropdown in the frontend.
+   */
+  async findDistinctLanguages(): Promise<string[]> {
+    const results = await this.db
+      .selectDistinct({ language: books.language })
+      .from(books)
+      .where(sql`${books.language} IS NOT NULL`)
+      .orderBy(asc(books.language));
+
+    return results.map((row) => row.language).filter((lang): lang is string => lang !== null);
   }
 
   /**

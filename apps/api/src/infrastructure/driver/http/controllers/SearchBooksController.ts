@@ -109,6 +109,7 @@ export class SearchBooksController {
         types: query.types,
         categories: query.categories,
         levels: query.levels,
+        languages: query.languages,
         limit: query.limit,
         cursor: query.cursor,
         favoritesOf,

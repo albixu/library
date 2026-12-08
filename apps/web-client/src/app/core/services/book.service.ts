@@ -7,6 +7,7 @@ import {
   BookTypeListResponse,
   CategoryListResponse,
   BookLevelListResponse,
+  BookLanguageListResponse,
   SearchFilters,
   PaginationParams,
 } from '../models/index.js';
@@ -89,6 +90,15 @@ export class BookService {
   }
 
   /**
+   * Get all distinct language codes from books
+   *
+   * @returns Observable of BookLanguageListResponse
+   */
+  getLanguages(): Observable<BookLanguageListResponse> {
+    return this.api.get<BookLanguageListResponse>('/book-languages');
+  }
+
+  /**
    * Build query params for book search
    */
   private buildSearchParams(filters: SearchFilters, pagination: PaginationParams): QueryParams {
@@ -122,6 +132,9 @@ export class BookService {
     }
     if (filters.levels && filters.levels.length > 0) {
       params['levels'] = filters.levels;
+    }
+    if (filters.languages && filters.languages.length > 0) {
+      params['languages'] = filters.languages;
     }
 
     if (filters.favorites) {
