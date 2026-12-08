@@ -506,11 +506,6 @@ export class BookListPageComponent implements OnInit {
   onFiltersChange(filters: SearchFilters): void {
     this.store.setFilters(filters);
     this.store.searchBooks();
-
-    // Close mobile drawer after applying filters
-    if (this.isMobile()) {
-      this.isMobileDrawerOpen.set(false);
-    }
   }
 
   onTypeChange(type: string): void {
