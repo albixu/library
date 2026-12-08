@@ -50,6 +50,8 @@ export interface SearchBooksInput {
   categories?: string[];
   /** List of level names (OR between values) */
   levels?: string[];
+  /** List of language codes (OR between values) */
+  languages?: string[];
   /** Free text for semantic search (generates embedding) */
   text?: string;
   /** Maximum number of results (1-100, default 50) */
@@ -239,6 +241,11 @@ export class SearchBooksUseCase {
       filters.push(Filter.in('levels', input.levels));
     }
 
+    // Languages filter (OR between values)
+    if (input.languages && input.languages.length > 0) {
+      filters.push(Filter.in('language', input.languages));
+    }
+
     // Text filter (semantic search)
     if (input.text) {
       filters.push(Filter.similarTo('embedding', input.text));
@@ -308,6 +315,7 @@ export class SearchBooksUseCase {
     if (input.types && input.types.length > 0) {count++;}
     if (input.categories && input.categories.length > 0) {count++;}
     if (input.levels && input.levels.length > 0) {count++;}
+    if (input.languages && input.languages.length > 0) {count++;}
     if (input.text) {count++;}
     return count;
   }

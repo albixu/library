@@ -88,9 +88,11 @@ describe('BookListPageComponent', () => {
       types: signal(mockTypes),
       categories: signal(mockCategories),
       levels: signal(mockLevels),
+      languages: signal([]),
       typesLoading: signal(false),
       categoriesLoading: signal(false),
       levelsLoading: signal(false),
+      languagesLoading: signal(false),
       isEmpty: signal(false),
       hasFilters: signal(false),
       searchBooks: vi.fn(),
@@ -99,6 +101,7 @@ describe('BookListPageComponent', () => {
       loadTypes: vi.fn(),
       loadCategories: vi.fn(),
       loadLevels: vi.fn(),
+      loadLanguages: vi.fn(),
       reset: vi.fn(),
     };
 
@@ -464,9 +467,11 @@ describe('BookListPageComponent – Mobile layout', () => {
       types: signal([]),
       categories: signal([]),
       levels: signal([]),
+      languages: signal([]),
       typesLoading: signal(false),
       categoriesLoading: signal(false),
       levelsLoading: signal(false),
+      languagesLoading: signal(false),
       isEmpty: signal(false),
       hasFilters: signal(false),
       searchBooks: vi.fn(),
@@ -475,6 +480,7 @@ describe('BookListPageComponent – Mobile layout', () => {
       loadTypes: vi.fn(),
       loadCategories: vi.fn(),
       loadLevels: vi.fn(),
+      loadLanguages: vi.fn(),
       reset: vi.fn(),
     };
 

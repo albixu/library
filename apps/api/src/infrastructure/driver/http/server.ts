@@ -24,6 +24,7 @@ import { SearchBooksController } from './controllers/SearchBooksController.js';
 import { BookTypesController } from './controllers/BookTypesController.js';
 import { CategoriesController } from './controllers/CategoriesController.js';
 import { BookLevelsController } from './controllers/BookLevelsController.js';
+import { LanguagesController } from './controllers/LanguagesController.js';
 import { SendBookByEmailController } from './controllers/SendBookByEmailController.js';
 import { FavoriteController } from './controllers/FavoriteController.js';
 import { AuthController } from './controllers/AuthController.js';
@@ -32,12 +33,14 @@ import { booksRoutes } from './routes/books.routes.js';
 import { bookTypesRoutes } from './routes/book-types.routes.js';
 import { categoriesRoutes } from './routes/categories.routes.js';
 import { bookLevelsRoutes } from './routes/book-levels.routes.js';
+import { languagesRoutes } from './routes/languages.routes.js';
 import { authRoutes } from './routes/auth.routes.js';
 import type { CreateBookUseCase } from '../../../application/use-cases/CreateBookUseCase.js';
 import type { SearchBooksUseCase } from '../../../application/use-cases/SearchBooksUseCase.js';
 import type { ListBookTypesUseCase } from '../../../application/use-cases/ListBookTypesUseCase.js';
 import type { ListCategoriesUseCase } from '../../../application/use-cases/ListCategoriesUseCase.js';
 import type { ListBookLevelsUseCase } from '../../../application/use-cases/ListBookLevelsUseCase.js';
+import type { ListLanguagesUseCase } from '../../../application/use-cases/ListLanguagesUseCase.js';
 import type { SendBookByEmailUseCase } from '../../../application/use-cases/SendBookByEmailUseCase.js';
 import type { ToggleFavoriteUseCase } from '../../../application/use-cases/favorite/ToggleFavoriteUseCase.js';
 import type { RegisterDownloadUseCase } from '../../../application/use-cases/download/RegisterDownloadUseCase.js';
@@ -58,6 +61,7 @@ export interface ServerDeps {
   listBookTypesUseCase: ListBookTypesUseCase;
   listCategoriesUseCase: ListCategoriesUseCase;
   listBookLevelsUseCase: ListBookLevelsUseCase;
+  listLanguagesUseCase: ListLanguagesUseCase;
   sendBookByEmailUseCase: SendBookByEmailUseCase;
   toggleFavoriteUseCase?: ToggleFavoriteUseCase;
   registerDownloadUseCase?: RegisterDownloadUseCase;
@@ -92,7 +96,7 @@ export async function createServer(
   deps: ServerDeps,
   options: ServerOptions = {},
 ): Promise<FastifyInstance> {
-  const { createBookUseCase, searchBooksUseCase, listBookTypesUseCase, listCategoriesUseCase, listBookLevelsUseCase, sendBookByEmailUseCase, toggleFavoriteUseCase, registerDownloadUseCase, getRecommendationsUseCase, loginUseCase, logoutUseCase, refreshTokenUseCase, forgotPasswordUseCase, resetPasswordUseCase, jwtService, logger = noopLogger } = deps;
+  const { createBookUseCase, searchBooksUseCase, listBookTypesUseCase, listCategoriesUseCase, listBookLevelsUseCase, listLanguagesUseCase, sendBookByEmailUseCase, toggleFavoriteUseCase, registerDownloadUseCase, getRecommendationsUseCase, loginUseCase, logoutUseCase, refreshTokenUseCase, forgotPasswordUseCase, resetPasswordUseCase, jwtService, logger = noopLogger } = deps;
   const { prefix = '/api', nodeEnv = 'production' } = options;
 
   const serverLogger = logger.child({ name: 'FastifyServer' });
@@ -157,6 +161,11 @@ export async function createServer(
     logger,
   });
 
+  const languagesController = new LanguagesController({
+    listLanguagesUseCase,
+    logger,
+  });
+
   const sendBookByEmailController = new SendBookByEmailController({
     sendBookByEmailUseCase,
     logger,
@@ -207,6 +216,11 @@ export async function createServer(
     controller: bookLevelsController,
   });
 
+  await fastify.register(languagesRoutes, {
+    prefix,
+    controller: languagesController,
+  });
+
   await fastify.register(authRoutes, {
     prefix,
     controller: authController,
@@ -224,6 +238,7 @@ export async function createServer(
       { method: 'GET', path: `${prefix}/book-types` },
       { method: 'GET', path: `${prefix}/book-categories` },
       { method: 'GET', path: `${prefix}/book-levels` },
+      { method: 'GET', path: `${prefix}/book-languages` },
       { method: 'POST', path: `${prefix}/auth/login` },
       { method: 'POST', path: `${prefix}/auth/logout` },
       { method: 'POST', path: `${prefix}/auth/refresh` },

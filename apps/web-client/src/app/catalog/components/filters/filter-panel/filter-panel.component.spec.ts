@@ -52,7 +52,9 @@ describe('FilterPanelComponent', () => {
         type: '',
         categories: [],
         levels: [],
+        languages: [],
         text: '',
+        favorites: false,
       });
     });
   });
@@ -352,7 +354,9 @@ describe('FilterPanelComponent', () => {
         type: '',
         categories: [],
         levels: [],
+        languages: [],
         text: '',
+        favorites: false,
       });
     });
 
@@ -453,7 +457,9 @@ describe('FilterPanelComponent', () => {
         type: 'technical',
         categories: ['programming'],
         levels: ['Intermediate'],
+        languages: [],
         text: 'best practices',
+        favorites: false,
       };
 
       fixture.componentRef.setInput('value', externalFilters);

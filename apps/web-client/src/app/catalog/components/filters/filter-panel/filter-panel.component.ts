@@ -28,6 +28,7 @@ interface FilterState {
   type: string;
   categories: string[];
   levels: string[];
+  languages: string[];
   text: string;
   favorites: boolean;
 }
@@ -42,6 +43,7 @@ const DEFAULT_FILTERS: FilterState = {
   type: '',
   categories: [],
   levels: [],
+  languages: [],
   text: '',
   favorites: false,
 };
@@ -171,6 +173,18 @@ const DEFAULT_FILTERS: FilterState = {
               [disabled]="disabled() || !currentFilters().type"
               [loading]="levelsLoading()"
               (valueChange)="onLevelsChange($event)"
+            />
+          </div>
+
+          <div data-testid="languages-filter">
+            <app-multi-select-chips
+              label="Idiomas"
+              placeholder="Seleccionar idiomas..."
+              [options]="languages()"
+              [value]="currentFilters().languages"
+              [disabled]="disabled()"
+              [loading]="languagesLoading()"
+              (valueChange)="onLanguagesChange($event)"
             />
           </div>
         </section>
@@ -344,11 +358,13 @@ export class FilterPanelComponent {
   readonly types = input<SelectOption[]>([]);
   readonly categories = input<SelectOption[]>([]);
   readonly levels = input<SelectOption[]>([]);
+  readonly languages = input<SelectOption[]>([]);
 
   // Loading state inputs
   readonly typesLoading = input<boolean>(false);
   readonly categoriesLoading = input<boolean>(false);
   readonly levelsLoading = input<boolean>(false);
+  readonly languagesLoading = input<boolean>(false);
 
   // General state inputs
   readonly disabled = input<boolean>(false);
@@ -430,6 +446,10 @@ export class FilterPanelComponent {
 
   onLevelsChange(levels: string[]): void {
     this.updateFilters({ levels });
+  }
+
+  onLanguagesChange(languages: string[]): void {
+    this.updateFilters({ languages });
   }
 
   onSemanticSearchChange(text: string): void {

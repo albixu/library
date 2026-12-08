@@ -77,6 +77,9 @@ export const searchBooksQuerySchema = z.object({
   // Level names (OR between values)
   levels: stringOrArraySchema.optional(),
 
+  // Language codes (OR between values)
+  languages: stringOrArraySchema.optional(),
+
   // Pagination limit (1-100, default 50)
   limit: z.coerce
     .number()

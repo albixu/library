@@ -25,6 +25,11 @@ export {
 } from './ListBookLevelsUseCase.js';
 
 export {
+  ListLanguagesUseCase,
+  type LanguageListItem,
+} from './ListLanguagesUseCase.js';
+
+export {
   SearchBooksUseCase,
   type SearchBooksInput,
   type SearchBooksOutput,

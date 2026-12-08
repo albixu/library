@@ -7,6 +7,7 @@ import {
   Book,
   BookType,
   BookLevel,
+  BookLanguage,
   CategoryListItem,
   PaginationInfo,
   SearchFilters,
@@ -42,6 +43,7 @@ export class BookSearchStore {
   private readonly cancelTypes$ = new Subject<void>();
   private readonly cancelCategories$ = new Subject<void>();
   private readonly cancelLevels$ = new Subject<void>();
+  private readonly cancelLanguages$ = new Subject<void>();
 
   // ==========================================================================
   // State Signals
@@ -58,11 +60,13 @@ export class BookSearchStore {
   private readonly _types = signal<BookType[]>([]);
   private readonly _categories = signal<CategoryListItem[]>([]);
   private readonly _levels = signal<BookLevel[]>([]);
+  private readonly _languages = signal<BookLanguage[]>([]);
 
   // Loading states for filter options
   private readonly _typesLoading = signal<boolean>(false);
   private readonly _categoriesLoading = signal<boolean>(false);
   private readonly _levelsLoading = signal<boolean>(false);
+  private readonly _languagesLoading = signal<boolean>(false);
 
   // ==========================================================================
   // Public Readonly Signals
@@ -77,10 +81,12 @@ export class BookSearchStore {
   readonly types = this._types.asReadonly();
   readonly categories = this._categories.asReadonly();
   readonly levels = this._levels.asReadonly();
+  readonly languages = this._languages.asReadonly();
 
   readonly typesLoading = this._typesLoading.asReadonly();
   readonly categoriesLoading = this._categoriesLoading.asReadonly();
   readonly levelsLoading = this._levelsLoading.asReadonly();
+  readonly languagesLoading = this._languagesLoading.asReadonly();
 
   // ==========================================================================
   // Computed Signals
@@ -298,6 +304,31 @@ export class BookSearchStore {
   }
 
   /**
+   * Load languages for filter dropdown
+   * Cancels any in-flight languages request
+   */
+  loadLanguages(): void {
+    this.cancelLanguages$.next();
+    this._languagesLoading.set(true);
+
+    this.bookService
+      .getLanguages()
+      .pipe(takeUntil(this.cancelLanguages$))
+      .subscribe({
+        next: (response) => {
+          this._languagesLoading.set(false);
+
+          if (response.success && response.data) {
+            this._languages.set(response.data);
+          }
+        },
+        error: () => {
+          this._languagesLoading.set(false);
+        },
+      });
+  }
+
+  /**
    * Reset store to initial state
    */
   reset(): void {
@@ -306,5 +337,9 @@ export class BookSearchStore {
     this._error.set(null);
     this._pagination.set({ ...DEFAULT_PAGINATION });
     this._filters.set({});
+    this._types.set([]);
+    this._categories.set([]);
+    this._levels.set([]);
+    this._languages.set([]);
   }
 }

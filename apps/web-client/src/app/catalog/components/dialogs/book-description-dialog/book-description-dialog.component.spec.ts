@@ -8,7 +8,7 @@ describe('BookDescriptionDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BookDescriptionDialogComponent],,
+      imports: [BookDescriptionDialogComponent],
       providers: [provideZonelessChangeDetection()],
     }).compileComponents();
 

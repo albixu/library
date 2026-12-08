@@ -227,4 +227,14 @@ export interface BookRepository {
    *          (only for books with a stored embedding)
    */
   findEmbeddingsByIds(bookIds: string[]): Promise<{ id: string; embedding: number[] }[]>;
+
+  /**
+   * Retrieves distinct language codes from books.
+   *
+   * Used to populate the language filter dropdown in the frontend.
+   * Returns only non-null language values, sorted alphabetically.
+   *
+   * @returns Promise resolving to an array of language code strings (ISO 639-1)
+   */
+  findDistinctLanguages(): Promise<string[]>;
 }

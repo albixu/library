@@ -24,6 +24,7 @@ import { SearchBooksUseCase } from './application/use-cases/SearchBooksUseCase.j
 import { ListBookTypesUseCase } from './application/use-cases/ListBookTypesUseCase.js';
 import { ListCategoriesUseCase } from './application/use-cases/ListCategoriesUseCase.js';
 import { ListBookLevelsUseCase } from './application/use-cases/ListBookLevelsUseCase.js';
+import { ListLanguagesUseCase } from './application/use-cases/ListLanguagesUseCase.js';
 import { SendBookByEmailUseCase } from './application/use-cases/SendBookByEmailUseCase.js';
 import { ToggleFavoriteUseCase } from './application/use-cases/favorite/ToggleFavoriteUseCase.js';
 import { RegisterDownloadUseCase } from './application/use-cases/download/RegisterDownloadUseCase.js';
@@ -133,6 +134,10 @@ async function bootstrap(): Promise<void> {
       typeRepository,
     );
 
+    const listLanguagesUseCase = new ListLanguagesUseCase(
+      bookRepository,
+    );
+
     // HU-039: Favorites repository (needed by SearchBooksUseCase for decoration)
     const favoriteRepository = new DrizzleFavoriteRepository(db);
 
@@ -206,6 +211,7 @@ async function bootstrap(): Promise<void> {
         listBookTypesUseCase,
         listCategoriesUseCase,
         listBookLevelsUseCase,
+        listLanguagesUseCase,
         sendBookByEmailUseCase,
         toggleFavoriteUseCase,
         registerDownloadUseCase,
